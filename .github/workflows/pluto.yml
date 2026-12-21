@@ -28,6 +28,12 @@ jobs:
           name: media-lock
           path: inputs.json
           if-no-files-found: warn
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: corresponding-source
+          path: source/
+          compression-level: 0
+          if-no-files-found: error
       - name: Cross compile and check imports
         run: bash pluto/compile.sh
       - name: Collect diagnostics
@@ -45,10 +51,4 @@ jobs:
         with:
           name: pluto-x64
           path: media/
-          if-no-files-found: error
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: corresponding-source
-          path: source/
-          compression-level: 0
           if-no-files-found: error

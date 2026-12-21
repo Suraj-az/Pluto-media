@@ -22,6 +22,7 @@ for a in gcc g++ clang clang++; do
 done
 export PATH="$PWD/cross/bin:$PATH"
 x86_64-w64-mingw32-gcc --version
+python3 pluto/pin.py
 cmake -S . -B out -G Ninja -DCOMPILER_TOOLCHAIN=clang -DTARGET_ARCH=x86_64-w64-mingw32 -DGCC_ARCH=x86-64 \
   -DCMAKE_INSTALL_PREFIX="$PWD/cross" -DMINGW_INSTALL_PREFIX="$PWD/cross/x86_64-w64-mingw32" \
   -DSINGLE_SOURCE_LOCATION="$PWD/src_packages" -DENABLE_CCACHE=OFF -DCLANG_PACKAGES_LTO=OFF

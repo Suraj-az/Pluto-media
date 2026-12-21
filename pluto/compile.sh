@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 export PATH="$PWD/cross/bin:$PATH"
-ninja -C out -j 3 -k 0 mpv
+ninja -C out -j 3 -k 1 mpv
 mkdir -p media
 cp cross/x86_64-w64-mingw32/bin/ff{mpeg,probe}.exe out/packages/mpv-dev/libmpv-2.dll media/
 cp -r out/packages/mpv-dev/include media/
