@@ -94,8 +94,6 @@ list(APPEND ep
     libpsl
     curl
     mpv
-    mpv-release
-    mpv-packaging
     flac
     opusfile
     libopusenc

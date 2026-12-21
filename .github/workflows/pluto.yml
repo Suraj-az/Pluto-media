@@ -1,0 +1,54 @@
+name: Pluto Windows media
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/T-203-media]
+permissions:
+  contents: read
+jobs:
+  windows-x64:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 170
+    container: ghcr.io/shinchiro/archlinux:latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Configure Windows x64 with prebuilt LLVM
+        run: bash pluto/configure.sh
+      - name: Download the actual dependency graph
+        run: python3 pluto/snapshot.py
+      - name: Record exact inputs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: media-lock
+          path: inputs.json
+          if-no-files-found: warn
+      - name: Cross compile and check imports
+        run: bash pluto/compile.sh
+      - name: Collect diagnostics
+        if: always()
+        run: |
+          df -h .
+          find out -name '*-err.log' -size +0c | while read -r f; do echo "$f"; tail -12 "$f"; done | tail -100 || :
+          find out -type f \( -name '*.log' -o -name config.h -o -name config.mak \) -print0 | tar czf logs.tar.gz --null -T -
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: logs
+          path: logs.tar.gz
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pluto-x64
+          path: media/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: corresponding-source
+          path: source/
+          compression-level: 0
+          if-no-files-found: error

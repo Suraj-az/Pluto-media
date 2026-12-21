@@ -6,13 +6,7 @@ ExternalProject_Add(ffmpeg
         bzip2
         lame
         lcms2
-        openssl
-        libssh
-        libsrt
         libass
-        libbluray
-        libdvdnav
-        libdvdread
         libmodplug
         libpng
         libsoxr
@@ -38,7 +32,6 @@ ExternalProject_Add(ffmpeg
         aom
         svtav1
         dav1d
-        vapoursynth
         ${ffmpeg_uavs3d}
         ${ffmpeg_davs2}
         rubberband
@@ -60,11 +53,7 @@ ExternalProject_Add(ffmpeg
         --enable-gpl
         --enable-version3
         --enable-avisynth
-        --enable-vapoursynth
         --enable-libass
-        --enable-libbluray
-        --enable-libdvdnav
-        --enable-libdvdread
         --enable-libfreetype
         --enable-libfribidi
         --enable-libfontconfig
@@ -89,11 +78,8 @@ ExternalProject_Add(ffmpeg
         ${ffmpeg_davs2_cmd}
         ${ffmpeg_uavs3d_cmd}
         --enable-libzimg
-        --enable-openssl
         --enable-libxml2
         --enable-libmysofa
-        --enable-libssh
-        --enable-libsrt
         --enable-libvpl
         --enable-libjxl
         --enable-libplacebo
@@ -107,7 +93,7 @@ ExternalProject_Add(ffmpeg
         --enable-openal
         --disable-doc
         --disable-ffplay
-        --disable-ffprobe
+        --enable-ffprobe
         --enable-vaapi
         --disable-vdpau
         --disable-videotoolbox

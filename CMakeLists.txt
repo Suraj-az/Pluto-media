@@ -139,5 +139,5 @@ message(STATUS "Malloc: ${MALLOC}")
 message(STATUS "Ccache: ${ENABLE_CCACHE}")
 message(STATUS "Target toolchain to build: ${TARGET_ARCH}")
 
-add_subdirectory(toolchain)
+# Pluto uses the verified prebuilt llvm-mingw tarball.
 add_subdirectory(packages)
