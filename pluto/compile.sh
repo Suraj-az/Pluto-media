@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 export PATH="$PWD/cross/bin:$PATH"
+# LLVM can fold a row load into aligned cvtps2dq in gblur's float-to-byte
+# loop even when width * sizeof(float) is not a multiple of 16. Keep the
+# hand-written SIMD kernels and limit the compiler workaround to this file.
+test -f src_packages/ffmpeg/libavfilter/vf_gblur.c
+printf '\nlibavfilter/vf_gblur.o: override CFLAGS += -fno-vectorize -fno-slp-vectorize\n' >> src_packages/ffmpeg/Makefile
 ninja -C out -j 3 -k 1 mpv
 mkdir -p media
 cp cross/x86_64-w64-mingw32/bin/ff{mpeg,probe}.exe out/packages/mpv-dev/libmpv-2.dll media/
