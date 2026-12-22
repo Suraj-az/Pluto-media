@@ -243,10 +243,6 @@
     "commit": "c2aa86b05e981c96bf381fc6aa11cdd03eccc2fb",
     "origin": "https://github.com/xiph/vorbis.git"
   },
-  "vulkan": {
-    "commit": "b56f13ff99988510f25a1a902ad24b78baee49cf",
-    "origin": "https://github.com/KhronosGroup/Vulkan-Loader.git"
-  },
   "vulkan-header": {
     "commit": "b32b336a4e540ca06c830c48deee337b6f5bca20",
     "origin": "https://github.com/KhronosGroup/Vulkan-Headers.git"

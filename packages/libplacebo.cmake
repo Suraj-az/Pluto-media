@@ -2,7 +2,7 @@ get_property(src_glad TARGET glad PROPERTY _EP_SOURCE_DIR)
 get_property(src_fast_float TARGET fast_float PROPERTY _EP_SOURCE_DIR)
 ExternalProject_Add(libplacebo
     DEPENDS
-        vulkan
+        vulkan-header
         shaderc
         spirv-cross
         lcms2
@@ -25,6 +25,7 @@ ExternalProject_Add(libplacebo
         --cross-file=${MESON_CROSS}
         --default-library=static
         -Dd3d11=enabled
+        -Dvulkan=disabled
         -Ddebug=true
         -Db_ndebug=true
         -Doptimization=3

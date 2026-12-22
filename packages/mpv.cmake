@@ -12,7 +12,6 @@ ExternalProject_Add(mpv
         rubberband
         uchardet
         openal-soft
-        vulkan
         shaderc
         libplacebo
         spirv-cross
@@ -45,7 +44,8 @@ ExternalProject_Add(mpv
         -Dlcms2=enabled
         -Dopenal=enabled
         -Dspirv-cross=enabled
-        -Dvulkan=enabled
+        -Dvulkan=disabled
+        -Dd3d11=enabled
         -Dvapoursynth=disabled
         -Dsubrandr=disabled
         -Dsixel=enabled

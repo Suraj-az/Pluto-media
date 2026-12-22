@@ -26,7 +26,6 @@ ExternalProject_Add(ffmpeg
         libvpl
         libopenmpt
         libjxl
-        libplacebo
         libzvbi
         libaribcaption
         aom
@@ -82,7 +81,7 @@ ExternalProject_Add(ffmpeg
         --enable-libmysofa
         --enable-libvpl
         --enable-libjxl
-        --enable-libplacebo
+        --disable-vulkan
         --enable-libzvbi
         --enable-libaribcaption
         --enable-cuda-llvm
