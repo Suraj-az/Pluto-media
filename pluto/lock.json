@@ -227,10 +227,6 @@
     "commit": "893d515ff6a15780e0e08702984e839fe3833ddc",
     "origin": "https://github.com/KhronosGroup/SPIRV-Tools.git"
   },
-  "subrandr": {
-    "commit": "caf1dc6b85ed47da45a0e33185c4fbfb1adb5616",
-    "origin": "https://github.com/afishhh/subrandr.git"
-  },
   "svtav1": {
     "commit": "997cac9ccb55ca91e763019df61d89e5981a490e",
     "origin": "https://github.com/AOMediaCodec/SVT-AV1.git"

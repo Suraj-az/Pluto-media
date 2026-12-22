@@ -17,7 +17,6 @@ ExternalProject_Add(mpv
         libplacebo
         spirv-cross
         libsdl2
-        subrandr
         libsixel
     GIT_REPOSITORY https://github.com/mpv-player/mpv.git
     SOURCE_DIR ${SOURCE_LOCATION}
@@ -48,7 +47,7 @@ ExternalProject_Add(mpv
         -Dspirv-cross=enabled
         -Dvulkan=enabled
         -Dvapoursynth=disabled
-        -Dsubrandr=enabled
+        -Dsubrandr=disabled
         -Dsixel=enabled
         ${mpv_gl}
         -Dlibcurl=disabled
